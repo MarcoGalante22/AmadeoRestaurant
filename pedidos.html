@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedidos — Amadeo Restaurante Parrilla</title>
+<meta name="description" content="Amadeo, parrilla y restaurante en Caseros. Buena carne, porciones generosas y precios accesibles.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="shortcut icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#0b1026;
+  --navy-800:#101a3f;
+  --navy-700:#15298e;
+  --navy-600:#1d37ad;
+  --cream:#f7ecdd;
+  --cream-dim:#c9b8a4;
+  --taupe:#988575;
+  --ember:#d63b25;
+  --ember-soft:#e2593f;
+  --amber:#d69900;
+  --wood-1:#5c3a21;
+  --wood-2:#7a4e2d;
+  --wood-3:#3e2716;
+  --maxw:1200px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  font-family:'League Spartan',sans-serif;
+  background:var(--navy-900);
+  color:var(--cream);
+  font-size:17px;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:'Marcellus',serif;font-weight:400;line-height:1.15}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- Header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(11,16,38,.82);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(247,236,221,.08);
+  transition:transform .3s var(--ease);
+}
+.nav{
+  max-width:var(--maxw);margin:0 auto;padding:0 24px;
+  height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand .bname{font-family:'Marcellus',serif;font-size:1.3rem;letter-spacing:.12em;color:var(--cream)}
+.brand .bsub{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe);display:block;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{
+  text-decoration:none;font-size:.78rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);
+  padding:8px 2px;position:relative;transition:color .2s var(--ease);
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:2px;height:1px;width:0;
+  background:var(--ember);transition:width .25s var(--ease);
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--cream)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 30px;border:1px solid var(--cream);background:transparent;
+  color:var(--cream);font-size:.78rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.btn:hover,.btn:focus-visible{background:var(--cream);color:var(--navy-900)}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#fff}
+.btn.primary:hover,.btn.primary:focus-visible{background:var(--ember-soft);border-color:var(--ember-soft);color:#fff}
+.btn.small{padding:10px 20px;font-size:.72rem}
+.hamburger{display:none;background:none;border:0;padding:10px}
+.hamburger span{display:block;width:26px;height:2px;background:var(--cream);margin:5px 0;transition:transform .25s var(--ease),opacity .2s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:min(820px,100svh);display:flex;align-items:center;padding:110px 0 86px;
+  background:radial-gradient(1200px 600px at 70% -10%,rgba(29,53,173,.35),transparent 60%),
+             radial-gradient(800px 500px at 10% 110%,rgba(214,59,37,.12),transparent 60%),
+             var(--navy-900);
+  overflow:hidden;
+}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-kicker{
+  font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--amber);
+  margin-bottom:22px;display:flex;align-items:center;gap:14px;
+}
+.hero-kicker::before{content:"";width:44px;height:1px;background:var(--amber)}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.6rem);color:var(--cream);letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--ember-soft)}
+.hero-sub{max-width:48ch;margin-top:18px;color:var(--cream-dim);font-size:1rem}
+.hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.hero-badge{
+  margin-top:32px;display:inline-flex;align-items:center;gap:14px;
+  border:1px solid rgba(247,236,221,.15);padding:12px 20px;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);
+}
+.hero-badge strong{color:var(--cream);font-weight:600}
+.scroll-hint{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--taupe),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--cream);color:var(--navy-900);overflow:hidden;padding:14px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:tick 26s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{
+  font-family:'Marcellus',serif;font-size:1.05rem;letter-spacing:.18em;
+  text-transform:uppercase;padding:0 34px;display:inline-flex;align-items:center;gap:34px;
+}
+.ticker-track span::after{content:"";width:7px;height:7px;background:var(--ember);transform:rotate(45deg)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:110px 0}
+.sec-label{font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.sec-title{font-size:clamp(2rem,4.5vw,3.2rem);color:var(--cream)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* Historia */
+.historia{background:var(--navy-800)}
+.historia-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.historia p{color:var(--cream-dim);margin-top:18px;max-width:56ch}
+.years{
+  display:flex;align-items:baseline;gap:16px;margin-top:8px;
+}
+.years .num{font-family:'Marcellus',serif;font-size:clamp(4.5rem,9vw,7.5rem);color:var(--ember-soft);line-height:1}
+.years .lbl{font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);max-width:12ch}
+.historia-visual{position:relative}
+.historia-visual .frame{
+  border:1px solid rgba(247,236,221,.15);padding:14px;
+  transform:rotate(1.4deg);background:rgba(247,236,221,.03);
+}
+.historia-visual img{filter:saturate(.92) contrast(1.02)}
+
+/* ---------- Menú ---------- */
+.menu-sec{background:var(--navy-900)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.menu-note{color:var(--taupe);font-size:.85rem;max-width:38ch;text-align:right}
+.menu-status{display:flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+.dot.err{background:var(--ember);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,153,0,.5)}50%{box-shadow:0 0 0 7px rgba(214,153,0,0)}}
+.menu-cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:42px}
+.cat-btn{
+  background:transparent;border:1px solid rgba(247,236,221,.22);color:var(--cream-dim);
+  padding:9px 20px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  transition:all .2s var(--ease);
+}
+.cat-btn:hover{border-color:var(--cream);color:var(--cream)}
+.cat-btn.active{background:var(--ember);border-color:var(--ember);color:#fff}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 64px}
+.menu-item{display:flex;justify-content:space-between;gap:20px;padding:20px 4px;border-bottom:1px solid rgba(247,236,221,.09)}
+.mi-name{font-family:'Marcellus',serif;font-size:1.22rem;color:var(--cream)}
+.mi-desc{font-size:.92rem;color:var(--taupe);margin-top:4px;max-width:44ch}
+.mi-price{font-family:'Marcellus',serif;font-size:1.2rem;color:var(--amber);white-space:nowrap}
+.menu-loading{padding:60px 0;text-align:center;color:var(--taupe)}
+.menu-error{
+  border:1px solid rgba(214,59,37,.5);background:rgba(214,59,37,.08);
+  padding:22px 26px;color:var(--cream-dim);font-size:.95rem;
+}
+
+/* ---------- Pedido ---------- */
+.pedido{background:var(--navy-800)}
+.hours-banner{
+  display:flex;gap:16px;align-items:flex-start;
+  border:1px solid rgba(214,153,0,.45);background:rgba(214,153,0,.08);
+  padding:18px 22px;margin-bottom:36px;font-size:.95rem;color:var(--cream-dim);
+}
+.hours-banner strong{color:var(--cream)}
+.pedido-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
+.po-item{display:flex;align-items:center;gap:18px;padding:16px 4px;border-bottom:1px solid rgba(247,236,221,.09)}
+.po-info{flex:1;min-width:0}
+.po-info .mi-name{font-size:1.08rem}
+.po-info .mi-desc{font-size:.85rem}
+.po-price{font-family:'Marcellus',serif;color:var(--amber);white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid rgba(247,236,221,.25)}
+.stepper button{
+  width:38px;height:38px;background:transparent;border:0;color:var(--cream);
+  font-size:1.15rem;transition:background .15s;
+}
+.stepper button:hover{background:rgba(247,236,221,.12)}
+.stepper button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.stepper .qty{width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.cart{
+  position:sticky;top:100px;border:1px solid rgba(247,236,221,.16);
+  padding:28px;background:rgba(11,16,38,.55);
+}
+.cart h3{font-size:1.4rem;margin-bottom:18px}
+.cart-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:.95rem;border-bottom:1px dashed rgba(247,236,221,.12)}
+.cart-row .q{color:var(--taupe)}
+.cart-total{display:flex;justify-content:space-between;margin-top:16px;font-family:'Marcellus',serif;font-size:1.3rem}
+.cart-total b{color:var(--amber);font-weight:400}
+.cart-empty{color:var(--taupe);font-size:.92rem;padding:14px 0}
+.field{margin-top:16px}
+.field label{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;background:transparent;border:1px solid rgba(247,236,221,.25);
+  color:var(--cream);padding:12px 14px;font-family:inherit;font-size:.98rem;
+  transition:border-color .2s;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--amber)}
+.field textarea{resize:vertical;min-height:74px}
+.form-error{color:var(--ember-soft);font-size:.85rem;margin-top:10px;min-height:1.2em}
+.cart .btn{width:100%;justify-content:center;margin-top:20px}
+.cart .btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- Galería ---------- */
+.galeria{background:var(--navy-900)}
+.gal-block{margin-top:64px}
+.gal-block:first-of-type{margin-top:48px}
+.gal-title{display:flex;align-items:center;gap:20px;margin-bottom:26px}
+.gal-title h3{font-size:1.7rem;white-space:nowrap}
+.gal-title::after{content:"";flex:1;height:1px;background:rgba(247,236,221,.14)}
+.comida-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:clamp(150px,19vw,245px) clamp(130px,15vw,190px);gap:16px}
+.comida-grid .shot-0{grid-column:span 2;grid-row:span 2}
+.comida-grid .shot-1{grid-column:3;grid-row:1}
+.comida-grid .shot-2{grid-column:4;grid-row:1}
+.comida-grid .shot-3{grid-column:3;grid-row:2}
+.comida-grid .shot-4{grid-column:4;grid-row:2}
+.food-shot{position:relative;overflow:hidden;background:rgba(247,236,221,.05);isolation:isolate}
+.food-shot img{width:100%;height:100%;object-fit:cover;opacity:1;transform:scale(1);transition:opacity 1.1s ease-in-out,transform 1.4s var(--ease),filter .8s var(--ease)}
+.food-shot img.is-changing{opacity:0;transform:scale(1.015)}
+.food-shot:hover img{transform:scale(1.07) rotate(-1deg);filter:saturate(1.12)}
+.food-shot::after{content:"";position:absolute;inset:0;border:1px solid rgba(247,236,221,.18);pointer-events:none}
+.gallery-empty{grid-column:1/-1;color:var(--taupe);font-size:.9rem}
+
+.comida-grid .ph{
+  aspect-ratio:4/3;background:rgba(247,236,221,.05);border:1px dashed rgba(247,236,221,.18);
+  display:flex;align-items:center;justify-content:center;color:var(--taupe);
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:12px;
+}
+.lugar-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.order-category{margin-bottom:30px}
+.order-category-title{font-size:1.45rem;color:var(--amber);padding:0 4px 10px;border-bottom:1px solid rgba(247,236,221,.2);margin-bottom:4px}
+.wood-frame{position:relative;padding:0 26px}
+.wood-frame::before,.wood-frame::after{
+  content:"";position:absolute;top:0;bottom:0;width:18px;
+  background:repeating-linear-gradient(180deg,var(--wood-2) 0 34px,var(--wood-1) 34px 68px,var(--wood-3) 68px 70px);
+  box-shadow:inset 0 0 8px rgba(0,0,0,.55);
+}
+.wood-frame::before{left:0}
+.wood-frame::after{right:0}
+.wood-frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* ---------- Ubicación ---------- */
+.ubic{background:var(--navy-800)}
+.ubic-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:stretch}
+.ubic-card{border:1px solid rgba(247,236,221,.16);padding:36px;display:flex;flex-direction:column;gap:22px}
+.ubic-card h3{font-size:1.6rem}
+.ubic-line{display:flex;gap:14px;align-items:flex-start;color:var(--cream-dim);font-size:1rem}
+.ubic-line svg{flex:none;margin-top:3px}
+.ubic-line a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(247,236,221,.3)}
+.ubic-line a:hover{border-color:var(--ember)}
+.map-frame{border:1px solid rgba(247,236,221,.16);min-height:380px}
+.map-frame iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.85)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy-900);border-top:1px solid rgba(247,236,221,.09);padding:64px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center}
+.foot-grid .brand{justify-self:start}
+.foot-social{display:flex;gap:14px;justify-self:center}
+.soc{
+  width:46px;height:46px;border:1px solid rgba(247,236,221,.25);
+  display:flex;align-items:center;justify-content:center;color:var(--cream-dim);
+  transition:all .2s var(--ease);
+}
+.soc:hover{border-color:var(--ember);color:var(--ember-soft);transform:translateY(-2px)}
+.foot-addr{justify-self:end;text-align:right;color:var(--taupe);font-size:.9rem}
+.foot-bottom{
+  margin-top:48px;padding-top:24px;border-top:1px solid rgba(247,236,221,.07);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:.78rem;color:var(--taupe);letter-spacing:.08em;
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);
+  background:var(--cream);color:var(--navy-900);padding:14px 26px;
+  font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;z-index:90;
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+[hidden]{display:none!important}
+.order-cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.order-list-panel{min-height:120px}
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .historia-grid,.pedido-layout,.ubic-grid{grid-template-columns:1fr;gap:44px}
+  .hero{min-height:760px}
+  .menu-grid{grid-template-columns:1fr}
+  .comida-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:190px 150px}
+  .comida-grid .shot-0{grid-column:span 2;grid-row:span 2}
+  .comida-grid .shot-1{grid-column:3;grid-row:1}
+  .comida-grid .shot-2{grid-column:3;grid-row:2}
+  .comida-grid .shot-3,.comida-grid .shot-4{display:none}
+  .lugar-grid{grid-template-columns:1fr}
+  .cart{position:static}
+  .foot-grid{grid-template-columns:1fr;text-align:center}
+  .foot-grid .brand,.foot-addr{justify-self:center;text-align:center}
+}
+@media (max-width:768px){
+  .hamburger{display:block}
+  .nav-links{
+    position:fixed;top:74px;left:0;right:0;flex-direction:column;align-items:flex-start;
+    background:rgba(11,16,38,.97);padding:28px 24px 34px;gap:22px;
+    transform:translateY(-130%);transition:transform .35s var(--ease);
+    border-bottom:1px solid rgba(247,236,221,.1);
+  }
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:.95rem}
+  section{padding:76px 0}
+  .hero{min-height:min(780px,100svh);padding-top:110px}
+  .hero h1{font-size:clamp(2.7rem,12vw,4.6rem)}
+  .hero-ctas .btn{padding:12px 16px;font-size:.68rem;letter-spacing:.12em}
+  .comida-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 135px}
+  .comida-grid .shot-0{grid-column:span 2;grid-row:1}
+  .comida-grid .shot-1{grid-column:1;grid-row:2}
+  .comida-grid .shot-2{grid-column:2;grid-row:2}
+  .comida-grid .shot-3,.comida-grid .shot-4{display:none}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+</style>
+
+<style>
+/* Accesos rápidos: visibles únicamente en la página principal */
+.quick-nav{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.quick-nav a{display:flex;align-items:center;justify-content:center;padding:13px 19px;min-width:150px;
+  background:#c94f32;border:1px solid #f08a65;border-radius:999px;color:#fff;text-decoration:none;
+  font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 8px 28px rgba(0,0,0,.48);transition:background .2s,transform .2s,box-shadow .2s}
+.quick-nav a:hover{background:#e46b45;transform:translateY(-2px);box-shadow:0 11px 30px rgba(0,0,0,.55)}
+.quick-nav a.active{background:#a83d29;border-color:#ffad8c;color:#fff}
+body[data-page="menu"] .quick-nav,body[data-page="order"] .quick-nav{display:none}
+@media(max-width:420px){.quick-nav{right:12px;bottom:12px;gap:7px}.quick-nav a{min-width:0;padding:11px 13px;font-size:.62rem}}
+/* Cada sección principal vive en su propia página */
+body[data-page="home"] .menu-sec,body[data-page="home"] .pedido{display:none}
+body[data-page="menu"] section:not(.menu-sec){display:none}
+body[data-page="order"] section:not(.pedido){display:none}
+body[data-page="menu"] .menu-sec,body[data-page="order"] .pedido{padding-top:140px;min-height:75vh}
+</style>
+</head>
+<body data-page="order">
+
+<!-- ================= HEADER ================= -->
+<header>
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="brand" href="index.html" aria-label="Amadeo — inicio">
+      <img src="assets/logo.png" alt="Logo de Amadeo">
+      <span><span class="bname">AMADEO</span><span class="bsub">Restaurante Parrilla</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#historia">Nosotros</a></li>
+      <li><a href="index.html#galeria">Galería</a></li>
+      <li><a href="menu.html">Menú</a></li>
+      <li><a href="pedidos.html">Pedir</a></li>
+      <li><a href="index.html#ubicacion">Ubicación</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">Parrilla · Caseros · Tres de Febrero</p>
+    <h1>El fuego de <em>siempre</em>,<br>al mejor precio.</h1>
+    <p class="hero-sub">Buena carne, porciones generosas y precios accesibles. Vení a disfrutar la parrilla o pedí y te lo llevamos.</p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Bajá</div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ================= HISTORIA ================= -->
+<section class="historia" id="historia">
+  <div class="wrap historia-grid">
+    <div class="reveal">
+      <p class="sec-label">Nosotros</p>
+      <h2 class="sec-title">Buena parrilla,<br>para compartir</h2>
+      <div class="years"><span class="num">9+</span><span class="lbl">años de historia en Caseros</span></div>
+      <p>Buena carne, atención cercana y una propuesta para disfrutar sin gastar de más.</p>
+      <p>Un espacio para reunirte con familia o amigos y disfrutar de la parrilla.</p>
+    </div>
+    <div class="historia-visual reveal">
+      <div class="frame">
+        <img src="assets/lugar-2.jpg" alt="Interior cálido del restaurante Amadeo, con mesas, madera y luz tenue" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <p class="sec-label">Galería</p>
+    <h2 class="sec-title reveal">Sabores de la casa</h2>
+
+    <div class="gal-block reveal">
+      <div class="comida-grid" id="comidaGrid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= MENÚ ================= -->
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div>
+        <p class="sec-label">Menú</p>
+        <h2 class="sec-title">Lo que sale del fuego</h2>
+      </div>
+      <p class="menu-note">Precios actualizados directamente desde nuestra planilla. Consultanos por el menú del día.</p>
+    </div>
+    <div class="menu-status" id="menuStatus"><span class="dot"></span><span id="menuStatusText">Cargando el menú…</span></div>
+    <div class="menu-cats" id="menuCats" role="tablist" aria-label="Categorías del menú"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <div class="menu-loading" id="menuLoading">Prendiendo la parrilla…</div>
+    <div class="menu-error" id="menuError" hidden>
+      No pudimos cargar el menú en este momento (puede que la planilla no esté disponible o falte conexión).
+      Intentá recargar la página, o escribinos por <a href="https://wa.me/5491125000198" target="_blank" rel="noopener" style="color:var(--cream);text-decoration:underline">WhatsApp</a> y te pasamos el menú al instante.
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOTOS DEL ESPACIO ================= -->
+<section class="galeria lugar-galeria" id="espacio">
+  <div class="wrap">
+    <p class="sec-label">El espacio</p>
+    <h2 class="sec-title reveal" style="margin-bottom:36px">Un lugar para disfrutar</h2>
+    <div class="lugar-grid">
+      <div class="wood-frame reveal"><img src="assets/lugar-1.jpg" alt="Fachada del restaurante Amadeo en Caseros" loading="lazy"></div>
+      <div class="wood-frame reveal"><img src="assets/lugar-2.jpg" alt="Salón del restaurante Amadeo" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PEDIDO ================= -->
+<section class="pedido" id="pedido">
+  <div class="wrap">
+    <p class="sec-label">Delivery</p>
+    <h2 class="sec-title reveal">Hacé tu pedido</h2>
+    <p style="color:var(--cream-dim);margin-top:14px;max-width:60ch" class="reveal">Elegí lo que quieras, contanos a dónde llevarlo y te mandamos a WhatsApp con el pedido armado. Simple, como debe ser.</p>
+
+    <div class="hours-banner" id="hoursBanner" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d69900" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg>
+      <div id="hoursBannerText"></div>
+    </div>
+
+    <div class="pedido-layout" style="margin-top:40px">
+      <div>
+        <div class="order-cats" id="orderCats" role="tablist" aria-label="Categorías para pedir"></div><div id="orderList" class="order-list-panel"></div>
+        <div class="menu-error" id="orderError" hidden>
+          Para pedir necesitamos cargar el menú. Si no cargó, escribinos por
+          <a href="https://wa.me/5491125000198" target="_blank" rel="noopener" style="color:var(--cream);text-decoration:underline">WhatsApp</a>.
+        </div>
+      </div>
+      <aside class="cart" aria-label="Tu pedido">
+        <h3>Tu pedido</h3>
+        <div id="cartRows"></div>
+        <div class="cart-total"><span>Total</span><b id="cartTotal">$ 0</b></div>
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="fNombre">Tu nombre</label>
+            <input id="fNombre" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fDireccion">Dirección de entrega</label>
+            <input id="fDireccion" name="direccion" type="text" autocomplete="street-address" required>
+          </div>
+          <div class="field">
+            <label for="fAclaraciones">Aclaraciones (opcional)</label>
+            <textarea id="fAclaraciones" name="aclaraciones" placeholder="Ej: timbre roto, sin cebolla, pago en efectivo…"></textarea>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="btn primary" type="submit" id="sendBtn" disabled>Enviar pedido por WhatsApp</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+<section class="ubic" id="ubicacion">
+  <div class="wrap">
+    <p class="sec-label">Ubicación</p>
+    <h2 class="sec-title reveal">Venite a comer</h2>
+    <div class="ubic-grid" style="margin-top:44px">
+      <div class="ubic-card reveal">
+        <h3>Amadeo — Restaurante Parrilla</h3>
+        <div class="ubic-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e2593f" stroke-width="2"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>Dr. Amadeo Sabattini 4706,<br>Tres de Febrero, Caseros</span>
+        </div>
+        <div class="ubic-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e2593f" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2.05z"/></svg>
+          <span>WhatsApp: <a href="https://wa.me/5491125000198" target="_blank" rel="noopener">15-2500-0198</a></span>
+        </div>
+        <div class="ubic-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e2593f" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg>
+          <span>Delivery: consultanos los horarios por WhatsApp o mirá el cartel en la sección de pedidos.</span>
+        </div>
+        <a class="btn small" style="align-self:flex-start;margin-top:6px" href="https://www.google.com/maps/dir/?api=1&destination=Dr.+Amadeo+Sabattini+4706,+Caseros" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="map-frame reveal">
+        <iframe title="Mapa — Amadeo Restaurante Parrilla, Caseros"
+          src="https://www.google.com/maps?q=Dr.+Amadeo+Sabattini+4706,+Caseros,+Tres+de+Febrero&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo de Amadeo">
+        <span><span class="bname">AMADEO</span><span class="bsub">Restaurante Parrilla</span></span>
+      </a>
+      <div class="foot-social">
+        <a class="soc" href="https://www.instagram.com/amadeocaseros" target="_blank" rel="noopener" aria-label="Instagram de Amadeo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="soc" href="https://www.facebook.com/AmadeoCaseros/" target="_blank" rel="noopener" aria-label="Facebook de Amadeo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3H9v9h3.5v-9h2.7l.55-3H12.5V6.8c0-.72.58-1.3 1.3-1.3H15z"/></svg>
+        </a>
+        <a class="soc" href="https://wa.me/5491125000198" target="_blank" rel="noopener" aria-label="WhatsApp de Amadeo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1-1.5 2 1c-.5 1.5-1.5 2-3 1.5-3-.8-6.2-3.9-7-7-.5-1.5 0-2.5 1.5-3l1 2z"/></svg>
+        </a>
+      </div>
+      <div class="foot-addr">
+        Dr. Amadeo Sabattini 4706<br>Caseros · Tres de Febrero<br>@amadeocaseros
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Amadeo — Restaurante Parrilla</span>
+      
+    </div>
+  </div>
+</footer>
+
+<nav class="quick-nav" aria-label="Accesos rápidos">
+  <a href="menu.html">Ver menú</a>
+  <a class="active" href="pedidos.html" aria-current="page">Hacer un pedido</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURACIÓN
+===================================================================== */
+const SHEET_ID  = '1Qhd5jvAkJUlkGZyBozw47ClKWXj7YcN59CSIp0P2E2E';
+const SHEET_TAB = 'Menú';                 // nombre de la hoja
+const WHATSAPP  = '5491125000198';        // número sin "+" ni guiones
+const MAX_COMIDA_PHOTOS = 6;              // ranuras de comida en la galería
+const MAX_LUGAR_PHOTOS  = 6;
+
+/* Horarios de delivery: [díaDesde, díaHasta, horaDesde, horaHasta] (0=domingo) */
+const DELIVERY_HOURS = [
+  [0, 6, 12, 15],
+  [0, 6, 20, 23.5],
+];
+const HOURS_LABEL = 'todos los días de 12:00 a 15:00 y de 20:00 a 23:30';
+
+/* =====================================================================
+   CONEXIÓN A GOOGLE SHEETS MEDIANTE JSONP (funciona con file://)
+===================================================================== */
+function gvizQuery(sheetName) {
+  return new Promise((resolve, reject) => {
+    const cbName = 'gviz_cb_' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('Tiempo de espera agotado al consultar la planilla.'));
+    }, 12000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[cbName];
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+
+    window[cbName] = (resp) => {
+      cleanup();
+      try {
+        if (!resp || resp.status !== 'ok') throw new Error('La planilla respondió con error.');
+        const cols = resp.table.cols.map(c => c.label || c.id);
+        const rows = resp.table.rows.map(r =>
+          (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? cell.v : '')
+        );
+        resolve({ cols, rows });
+      } catch (e) { reject(e); }
+    };
+
+    s.onerror = () => { cleanup(); reject(new Error('No se pudo contactar a Google Sheets.')); };
+    s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
+            '/gviz/tq?headers=1&sheet=' + encodeURIComponent(sheetName) +
+            '&tqx=responseHandler:' + cbName;
+    document.head.appendChild(s);
+  });
+}
+
+/* =====================================================================
+   ESTADO
+===================================================================== */
+let MENU = [];            // [{nombre, desc, cat, precio}]
+const CART = new Map();   // nombre -> {item, qty}
+let ACTIVE_CAT = null;
+let ACTIVE_ORDER_CAT = null;
+
+/* =====================================================================
+   MENÚ
+===================================================================== */
+const fmtPrice = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+
+async function loadMenu() {
+  const statusText = document.getElementById('menuStatusText');
+  try {
+    const data = await gvizQuery(SHEET_TAB);
+    const idx = {
+      nombre: data.cols.findIndex(c => c.toLowerCase().trim() === 'nombre'),
+      desc:   data.cols.findIndex(c => c.toLowerCase().trim() === 'descripción' || c.toLowerCase().trim() === 'descripcion'),
+      cat:    data.cols.findIndex(c => c.toLowerCase().trim() === 'categoría' || c.toLowerCase().trim() === 'categoria'),
+      precio: data.cols.findIndex(c => c.toLowerCase().trim() === 'precio'),
+    };
+    if (idx.nombre === -1 || idx.precio === -1) throw new Error('Formato de planilla inesperado.');
+    MENU = data.rows
+      .filter(r => r[idx.nombre])
+      .map(r => ({
+        nombre: String(r[idx.nombre]).trim(),
+        desc:   idx.desc > -1 ? String(r[idx.desc] || '').trim() : '',
+        cat:    idx.cat > -1 ? (String(r[idx.cat] || '').trim() || 'Otros') : 'Otros',
+        precio: Number(r[idx.precio]) || 0,
+      }));
+
+    document.getElementById('menuLoading').hidden = true;
+    statusText.textContent = 'Menú actualizado';
+    ACTIVE_CAT = MENU[0]?.cat || null;
+    renderCats();
+    renderMenu();
+    ACTIVE_ORDER_CAT = MENU[0]?.cat || null;
+    renderOrderCats();
+    renderOrderList();
+    updateCartUI();
+  } catch (e) {
+    document.getElementById('menuLoading').hidden = true;
+    document.getElementById('menuError').hidden = false;
+    document.getElementById('orderError').hidden = false;
+    document.querySelector('#menuStatus .dot').classList.add('err');
+    statusText.textContent = 'No se pudo cargar el menú';
+  }
+}
+
+function renderCats() {
+  const cats = [...new Set(MENU.map(i => i.cat))];
+  const box = document.getElementById('menuCats');
+  box.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (c === ACTIVE_CAT ? ' active' : '');
+    b.textContent = c;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', c === ACTIVE_CAT);
+    b.addEventListener('click', () => { ACTIVE_CAT = c; renderCats(); renderMenu(); });
+    box.appendChild(b);
+  });
+}
+
+function menuItemHTML(item, withStepper) {
+  const row = document.createElement('div');
+  row.className = 'menu-item' + (withStepper ? ' po-item' : '');
+  const info = document.createElement('div');
+  info.className = 'po-info';
+  info.innerHTML = '<div class="mi-name"></div>' + (item.desc ? '<div class="mi-desc"></div>' : '');
+  info.querySelector('.mi-name').textContent = item.nombre;
+  if (item.desc) info.querySelector('.mi-desc').textContent = item.desc;
+  row.appendChild(info);
+
+  const price = document.createElement('div');
+  price.className = 'mi-price po-price';
+  price.textContent = fmtPrice(item.precio);
+  row.appendChild(price);
+
+  if (withStepper) {
+    const qty = CART.get(item.nombre)?.qty || 0;
+    const st = document.createElement('div');
+    st.className = 'stepper';
+    const minus = document.createElement('button');
+    minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Quitar uno de ' + item.nombre);
+    const val = document.createElement('span');
+    val.className = 'qty'; val.textContent = qty; val.setAttribute('aria-live', 'polite');
+    const plus = document.createElement('button');
+    plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Agregar uno de ' + item.nombre);
+    const set = d => { changeQty(item, d); val.textContent = CART.get(item.nombre)?.qty || 0; };
+    minus.addEventListener('click', () => set(-1));
+    plus.addEventListener('click', () => set(1));
+    st.append(minus, val, plus);
+    row.appendChild(st);
+  }
+  return row;
+}
+
+function renderMenu() {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  const items = MENU.filter(i => i.cat === ACTIVE_CAT);
+  if (!items.length) {
+    grid.innerHTML = '<p style="color:var(--taupe)">No hay productos en esta categoría todavía.</p>';
+    return;
+  }
+  items.forEach(i => grid.appendChild(menuItemHTML(i, false)));
+}
+
+function renderOrderCats() {
+  const box = document.getElementById('orderCats');
+  box.innerHTML = '';
+  [...new Set(MENU.map(i => i.cat))].forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (cat === ACTIVE_ORDER_CAT ? ' active' : '');
+    b.textContent = cat;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', cat === ACTIVE_ORDER_CAT);
+    b.addEventListener('click', () => { ACTIVE_ORDER_CAT = cat; renderOrderCats(); renderOrderList(); });
+    box.appendChild(b);
+  });
+}
+
+function renderOrderList() {
+  const list = document.getElementById('orderList');
+  list.innerHTML = '';
+  const items = MENU.filter(i => i.cat === ACTIVE_ORDER_CAT);
+  if (!items.length) return;
+  items.forEach(i => list.appendChild(menuItemHTML(i, true)));
+}
+
+/* =====================================================================
+   CARRITO + WHATSAPP
+===================================================================== */
+function changeQty(item, d) {
+  const cur = CART.get(item.nombre);
+  const next = (cur ? cur.qty : 0) + d;
+  if (next <= 0) CART.delete(item.nombre);
+  else CART.set(item.nombre, { item, qty: next });
+  updateCartUI();
+}
+
+function cartTotals() {
+  let count = 0, total = 0;
+  CART.forEach(({ item, qty }) => { count += qty; total += item.precio * qty; });
+  return { count, total };
+}
+
+function updateCartUI() {
+  const rows = document.getElementById('cartRows');
+  const { count, total } = cartTotals();
+  rows.innerHTML = '';
+  if (!CART.size) {
+    rows.innerHTML = '<p class="cart-empty">Todavía no agregaste nada. Elegí algo del menú de arriba.</p>';
+  } else {
+    CART.forEach(({ item, qty }) => {
+      const r = document.createElement('div');
+      r.className = 'cart-row';
+      const left = document.createElement('span');
+      left.innerHTML = '<span class="q"></span> ';
+      left.querySelector('.q').textContent = qty + '×';
+      left.appendChild(document.createTextNode(item.nombre));
+      const right = document.createElement('span');
+      right.textContent = fmtPrice(item.precio * qty);
+      r.append(left, right);
+      rows.appendChild(r);
+    });
+  }
+  document.getElementById('cartTotal').textContent = fmtPrice(total);
+  document.getElementById('sendBtn').disabled = !CART.size;
+}
+
+function isDeliveryOpen(now) {
+  const d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  return DELIVERY_HOURS.some(([d1, d2, h1, h2]) => d >= d1 && d <= d2 && h >= h1 && h < h2);
+}
+
+function checkHours() {
+  const banner = document.getElementById('hoursBanner');
+  const text = document.getElementById('hoursBannerText');
+  if (isDeliveryOpen(new Date())) {
+    banner.hidden = true;
+  } else {
+    banner.hidden = false;
+    text.innerHTML = '<strong>Delivery cerrado por el momento</strong><br>Atendemos ' + HOURS_LABEL + '. Podés dejar tu pedido ahora y lo confirmamos cuando abramos.';
+  }
+}
+
+function buildWhatsAppMsg(nombre, direccion, aclaraciones) {
+  const lines = [];
+  lines.push('¡Hola Amadeo! Quiero hacer un pedido:');
+  lines.push('');
+  CART.forEach(({ item, qty }) => lines.push('• ' + qty + '× ' + item.nombre));
+  lines.push('');
+  lines.push('Nombre: ' + nombre);
+  lines.push('Dirección: ' + direccion);
+  if (aclaraciones.trim()) lines.push('Aclaraciones: ' + aclaraciones.trim());
+  return lines.join('\n');
+}
+
+document.getElementById('orderForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const err = document.getElementById('formError');
+  const nombre = document.getElementById('fNombre').value.trim();
+  const direccion = document.getElementById('fDireccion').value.trim();
+  const aclaraciones = document.getElementById('fAclaraciones').value;
+
+  if (!CART.size) { err.textContent = 'Agregá al menos un producto al pedido.'; return; }
+  if (!nombre) { err.textContent = 'Contanos tu nombre para el pedido.'; return; }
+  if (!direccion) { err.textContent = 'Necesitamos la dirección de entrega.'; return; }
+  err.textContent = '';
+
+  const msg = buildWhatsAppMsg(nombre, direccion, aclaraciones);
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+
+  // Vaciar el pedido una vez enviado
+  CART.clear();
+  e.target.reset();
+  renderOrderList();
+  updateCartUI();
+  showToast('Pedido enviado. ¡Gracias, ' + nombre + '! Armamos el fuego.');
+});
+
+/* =====================================================================
+   GALERÍA — detecta fotos disponibles y alterna grupos de hasta cinco
+===================================================================== */
+(function buildGallery() {
+  const grid = document.getElementById('comidaGrid');
+  const candidates = [];
+  let index = 1;
+  const MAX_DISCOVER = 36;
+  function probe() {
+    if (index > MAX_DISCOVER) return showPhotos();
+    const img = new Image();
+    img.onload = () => { candidates.push(img.src); index++; probe(); };
+    img.onerror = () => { index++; probe(); };
+    img.src = 'assets/comida-' + index + '.jpg';
+  }
+  function showPhotos() {
+    if (!candidates.length) {
+      grid.innerHTML = '<p class="gallery-empty">Próximamente, nuevas fotos de nuestros platos.</p>';
+      return;
+    }
+    let offset = 0;
+    const slots = [];
+    const count = Math.min(5, candidates.length);
+    for (let n = 0; n < count; n++) {
+      const figure = document.createElement('figure');
+      figure.className = 'food-shot shot-' + n;
+      const img = document.createElement('img');
+      img.src = candidates[n]; img.alt = 'Plato de Amadeo';
+      figure.appendChild(img); grid.appendChild(figure); slots.push(img);
+    }
+    offset = count;
+    if (candidates.length > count) setInterval(() => {
+      const howMany = Math.random() < 0.35 ? 2 : 1;
+      const chosen = [...slots.keys()].sort(() => Math.random() - 0.5).slice(0, howMany);
+      chosen.forEach(n => {
+        let next;
+        do { next = candidates[Math.floor(Math.random() * candidates.length)]; }
+        while (next === slots[n].src && candidates.length > 1);
+        const img = slots[n];
+        img.classList.add('is-changing');
+        setTimeout(() => {
+          img.onload = () => img.classList.remove('is-changing');
+          img.src = next;
+        }, 500 + Math.random() * 450);
+      });
+    }, 4200);
+  }
+  probe();
+})();
+
+/* =====================================================================
+   UI VARIA
+===================================================================== */
+// Ticker
+(function ticker() {
+  const items = ['Parrilla', 'Caseros', 'Delivery', 'Hecho en Caseros', 'Buena carne, buen precio'];
+  const track = document.getElementById('tickerTrack');
+  const seq = items.map(t => '<span>' + t + '</span>').join('');
+  track.innerHTML = seq + seq; // duplicado para el loop infinito
+})();
+
+// Menú hamburguesa
+const ham = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+ham.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  ham.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open);
+});
+navLinks.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinks.classList.remove('open');
+    ham.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Reveals al hacer scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Toast
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// Header se esconde al bajar, vuelve al subir
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.querySelector('header').style.transform =
+    (y > 400 && y > lastY) ? 'translateY(-100%)' : '';
+  lastY = y;
+}, { passive: true });
+
+document.getElementById('year').textContent = new Date().getFullYear();
+// Evita restaurar una posición intermedia al recargar la página.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.addEventListener('pageshow', () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+
+/* =====================================================================
+   BRASAS — efecto sutil de partículas ascendentes en el hero
+===================================================================== */
+(function embers() {
+  const canvas = document.getElementById('embers');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, parts = [];
+  const COUNT = Math.min(42, Math.floor(window.innerWidth / 34));
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function spawn(init) {
+    return {
+      x: Math.random() * W,
+      y: init ? Math.random() * H : H + 10,
+      r: 0.8 + Math.random() * 2.1,
+      vy: 0.25 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.35,
+      life: 0,
+      max: 240 + Math.random() * 260,
+      hue: 12 + Math.random() * 26,
+    };
+  }
+  for (let i = 0; i < COUNT; i++) parts.push(spawn(true));
+
+  let raf;
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      p.x += p.vx + Math.sin((p.life + i * 40) / 48) * 0.28;
+      p.y -= p.vy;
+      p.life++;
+      const fade = Math.sin(Math.PI * Math.min(p.life / p.max, 1));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'hsla(' + p.hue + ', 88%, 56%, ' + (0.5 * fade) + ')';
+      ctx.shadowColor = 'hsla(' + p.hue + ', 90%, 50%, .8)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      if (p.y < -12 || p.life > p.max) parts[i] = spawn(false);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  tick();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else tick();
+  });
+})();
+
+/* =====================================================================
+   ARRANQUE
+===================================================================== */
+checkHours();
+setInterval(checkHours, 60000);
+loadMenu();
+</script>
+</body>
+</html>
